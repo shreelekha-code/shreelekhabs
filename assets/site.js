@@ -8,6 +8,7 @@
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var page = document.body.dataset.page;
   var SECTIONS = ['mind', 'movement', 'bahja', 'travel'];
+  var PATH = { mind: '/mind/', movement: '/movement/', bahja: '/smile/', travel: '/travel/' };
 
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
   function qs(n) { return new URLSearchParams(location.search).get(n); }
@@ -41,8 +42,8 @@
   }
 
   /* ---------- Living background ---------- */
-  var PAL = { all: ['--terracotta', '--slate', '--sage', '--sand'], mind: ['--slate', '--slate', '--terracotta'], movement: ['--sage', '--sage', '--sand'], bahja: ['--terracotta', '--sand', '--sand'], travel: ['--terracotta', '--sand', '--slate'] };
-  var ACC = { all: '--terracotta', mind: '--slate', movement: '--sage', bahja: '--sand', travel: '--terracotta' };
+  var PAL = { all: ['--accent', '--ink', '--f3', '--accent'], mind: ['--accent', '--f3', '--ink'], movement: ['--accent', '--ink', '--f3'], bahja: ['--accent', '--f3', '--f3'], travel: ['--accent', '--ink', '--f3'] };
+  var ACC = { all: '--accent', mind: '--accent', movement: '--accent', bahja: '--accent', travel: '--accent' };
   var LINK = { all: 110, mind: 150, movement: 70, bahja: 0, travel: 120 };
   function Field(box) {
     var self = this;
@@ -73,7 +74,7 @@
     this.pts.forEach(function (p) { p.x = Math.min(p.x, w); p.y = Math.min(p.y, h); });
     this.colors(); if (reduce || !this.raf) this.paint();
   };
-  Field.prototype.colors = function () { this.cols = PAL[this.mode].map(function (n) { return rgb(cssVar(n)); }); this.ink = rgb(cssVar('--ink')); this.acc = rgb(cssVar(ACC[this.mode])); };
+  Field.prototype.colors = function () { var cs = getComputedStyle(this.box), v = function (n) { return rgb(cs.getPropertyValue(n).trim() || '#888888'); }; this.cols = PAL[this.mode].map(v); this.ink = v('--ink'); this.acc = v(ACC[this.mode]); };
   Field.prototype.setMode = function (m) { this.mode = m; this.colors(); if (reduce) this.paint(); };
   Field.prototype.start = function () { if (reduce) { this.paint(); return; } if (!this.raf && this.visible) this.raf = requestAnimationFrame(this.loop); };
   Field.prototype.step = function () {
@@ -114,7 +115,7 @@
   function header(site, current) {
     var s = site.sections;
     return '<div class="wrap"><a class="brand" href="/"><span class="full">' + esc(site.name) + '</span><span class="short">' + esc(site.short || site.name) + '</span><span>.</span></a>' +
-      '<nav class="nav" aria-label="Main">' + SECTIONS.map(function (k) { return '<a href="/' + k + '/"' + (k === current ? ' aria-current="page"' : '') + '>' + esc(s[k].label) + '</a>'; }).join('') +
+      '<nav class="nav" aria-label="Main">' + SECTIONS.map(function (k) { return '<a href="' + PATH[k] + '"' + (k === current ? ' aria-current="page"' : '') + '>' + esc(s[k].label) + '</a>'; }).join('') +
       (site.email ? '<a class="hello" href="mailto:' + esc(site.email) + '">Say hello</a>' : '') +
       '<button class="theme" id="themeBtn" aria-pressed="false" aria-label="Dark mode"><span class="track"><span class="knob"></span></span><span class="tlabel">Light</span></button></nav></div>';
   }
@@ -174,10 +175,10 @@
 
   /* ======================= HOME ======================= */
   var ICON = {
-    mind: '<svg class="thumb" viewBox="0 0 120 84" aria-hidden="true"><rect width="120" height="84" fill="#50657A"/><rect x="16" y="20" width="52" height="7" rx="3.5" fill="#C9D5E0"/><rect x="28" y="36" width="64" height="7" rx="3.5" fill="#94A9BC"/><rect x="28" y="52" width="40" height="7" rx="3.5" fill="#C9D5E0"/></svg>',
-    movement: '<svg class="thumb" viewBox="0 0 120 84" aria-hidden="true"><rect width="120" height="84" fill="#657D60"/><circle cx="60" cy="42" r="26" fill="#A6BF9F"/><circle cx="60" cy="42" r="14" fill="#DCE8D8"/></svg>',
-    bahja: '<svg class="thumb" viewBox="0 0 120 84" aria-hidden="true"><rect width="120" height="84" fill="#2A2522"/><circle cx="84" cy="30" r="12" fill="#F6D3A4"/><path d="M0 84 L34 46 L58 66 L78 52 L120 84Z" fill="#6B5A50"/></svg>',
-    travel: '<svg class="thumb" viewBox="0 0 120 84" aria-hidden="true"><rect width="120" height="84" fill="#C7A574"/><path d="M14 64 C40 20, 70 70, 104 24" fill="none" stroke="#FFF6E8" stroke-width="3" stroke-dasharray="2 7" stroke-linecap="round"/><circle cx="104" cy="24" r="7" fill="#B65A36"/></svg>'
+    mind: '<svg class="thumb" viewBox="0 0 120 84" aria-hidden="true"><rect width="120" height="84" fill="#2A2A2D"/><rect x="16" y="20" width="52" height="7" rx="3.5" fill="#9D86B3"/><rect x="28" y="36" width="64" height="7" rx="3.5" fill="#E0B54A"/><rect x="28" y="52" width="40" height="7" rx="3.5" fill="#9D86B3"/></svg>',
+    movement: '<svg class="thumb" viewBox="0 0 120 84" aria-hidden="true"><rect width="120" height="84" fill="#1B2C57"/><circle cx="60" cy="42" r="26" fill="#F08A1C"/><circle cx="60" cy="42" r="14" fill="#EEDFC2"/></svg>',
+    bahja: '<svg class="thumb" viewBox="0 0 120 84" aria-hidden="true"><rect width="120" height="84" fill="#2B2870"/><circle cx="84" cy="30" r="12" fill="#E8B94A"/><path d="M0 84 L34 46 L58 66 L78 52 L120 84Z" fill="#C3E6C9"/></svg>',
+    travel: '<svg class="thumb" viewBox="0 0 120 84" aria-hidden="true"><rect width="120" height="84" fill="#EFE2C6"/><path d="M14 64 C40 20, 70 70, 104 24" fill="none" stroke="#8E3F22" stroke-width="3" stroke-dasharray="2 7" stroke-linecap="round"/><circle cx="104" cy="24" r="7" fill="#1F4FB8"/></svg>'
   };
   var GLYPH = {
     mind: '<path d="M34 28 L14 50 L34 72 M66 28 L86 50 L66 72" fill="none" stroke="currentColor" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>',
@@ -196,7 +197,7 @@
         '</div><div class="answer" id="answer" aria-live="polite"></div></div>' +
         '<p class="field-hint">Move your cursor or tap the background. Each choice changes how it moves.</p></div>' +
       '<section class="block" aria-labelledby="exploreTitle"><div class="sec-head"><div><h2 id="exploreTitle">Explore</h2><p class="lede">Four corners of one life. Each has its own page.</p></div></div><nav class="doors" aria-label="Sections">' +
-        SECTIONS.map(function (k) { return '<a class="door" href="/' + k + '/" data-c="' + k + '" data-key="' + k + '"><span class="name">' + esc(s[k].label) + '</span><p class="what">' + esc(s[k].blurb) + '</p>' + ICON[k] + '</a>'; }).join('') +
+        SECTIONS.map(function (k) { return '<a class="door" href="' + PATH[k] + '" data-c="' + k + '" data-key="' + k + '"><span class="name">' + esc(s[k].label) + '</span><p class="what">' + esc(s[k].blurb) + '</p>' + ICON[k] + '</a>'; }).join('') +
       '</nav></section>' +
       (list(site.now).length ? '<section class="block" aria-labelledby="nowTitle"><div class="sec-head"><h2 id="nowTitle">Right now</h2></div><div class="now">' +
         list(site.now).map(function (n) { return '<a class="now-card" href="' + esc(n.link || '#') + '"><h3>' + esc(n.heading) + '</h3><p>' + esc(n.text) + '</p></a>'; }).join('') + '</div></section>' : '') +
@@ -209,7 +210,7 @@
         choices.forEach(function (x) { x.setAttribute('aria-pressed', 'false'); });
         if (again) { root.removeAttribute('data-pick'); answer.innerHTML = ''; hero.setMode('all'); return; }
         b.setAttribute('aria-pressed', 'true'); root.setAttribute('data-pick', k);
-        answer.innerHTML = '<div class="answer-card"><svg class="glyph" viewBox="0 0 100 100" aria-hidden="true">' + GLYPH[k] + '</svg><h3>' + esc(s[k].label) + '</h3><p>' + esc(s[k].blurb) + '</p><a class="go-btn" href="/' + k + '/">' + esc(s[k].cta) + '</a></div>';
+        answer.innerHTML = '<div class="answer-card"><svg class="glyph" viewBox="0 0 100 100" aria-hidden="true">' + GLYPH[k] + '</svg><h3>' + esc(s[k].label) + '</h3><p>' + esc(s[k].blurb) + '</p><a class="go-btn" href="' + PATH[k] + '">' + esc(s[k].cta) + '</a></div>';
         hero.setMode(k); fields.forEach(function (f) { f.colors(); });
       });
     });
@@ -325,6 +326,21 @@
     startFields();
   }
 
+  /* Loads the map library if the page doesn't have it yet (tries two sources) */
+  function withLeaflet(ok, fail) {
+    if (window.L && window.L.map) { ok(); return; }
+    var srcs = [['https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css', 'https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js'], ['https://unpkg.com/leaflet@1.9.4/dist/leaflet.css', 'https://unpkg.com/leaflet@1.9.4/dist/leaflet.js']];
+    (function attempt(i) {
+      if (i >= srcs.length) { fail(new Error('map library did not load')); return; }
+      var css = document.createElement('link'); css.rel = 'stylesheet'; css.href = srcs[i][0]; document.head.appendChild(css);
+      var s = document.createElement('script'); s.src = srcs[i][1];
+      var t = setTimeout(function () { s.onload = s.onerror = null; attempt(i + 1); }, 8000);
+      s.onload = function () { clearTimeout(t); if (window.L && window.L.map) ok(); else attempt(i + 1); };
+      s.onerror = function () { clearTimeout(t); attempt(i + 1); };
+      document.head.appendChild(s);
+    })(0);
+  }
+
   /* ======================= TRAVEL ======================= */
   var TYPE_LABEL = { itinerary: 'Itinerary', roadtrip: 'Road trip', place: 'Place to visit' };
   var TYPE_COLOR = { itinerary: '--terracotta', roadtrip: '--sand', place: '--sage' };
@@ -340,7 +356,7 @@
     var areas = []; items.forEach(function (it) { if (it.area && areas.indexOf(it.area) === -1) areas.push(it.area); });
     $('#main').innerHTML = '<div class="wrap">' + pageHead('travel', site.sections.travel.label, d.intro) +
       '<section class="block"><h2 class="sr">Travel map</h2><div class="map-tools">' +
-        '<div class="tabs" role="group" aria-label="Show on map" id="kindTabs">' + ['all', 'itinerary', 'roadtrip', 'place'].map(function (k, i) { return '<button class="tab" aria-pressed="' + (i === 0) + '" data-v="' + k + '">' + (k === 'all' ? 'Everything' : k === 'place' ? 'Places to visit' : TYPE_LABEL[k] + 's') + '</button>'; }).join('') + '</div>' +
+        '<div class="tabs" role="group" aria-label="Show on map" id="kindTabs">' + ['all', 'itinerary', 'roadtrip', 'place'].map(function (k, i) { return '<button class="tab" aria-pressed="' + (i === 0) + '" data-v="' + k + '">' + ({ all: 'Everything', itinerary: 'Itineraries', roadtrip: 'Road trips', place: 'Places to visit' })[k] + '</button>'; }).join('') + '</div>' +
         '<div class="tabs" role="group" aria-label="Jump to region" id="areaTabs"><button class="tab" data-v="">Whole map</button>' + areas.map(function (a) { return '<button class="tab" data-v="' + esc(a) + '">' + esc(a) + '</button>'; }).join('') + '</div></div>' +
         '<div class="atlas-wrap"><div class="atlas" id="atlas"><div id="map" role="region" aria-label="Interactive travel map"></div></div><aside class="info" id="info" aria-live="polite"></aside></div></section>' +
       '<section class="block"><div class="sec-head"><div><h2>Everything on the map</h2><p class="lede">Uses the same filter as the map. Each itinerary has its own page.</p></div></div><div class="tcards" id="tcards">' +
@@ -372,7 +388,7 @@
     }
     info.addEventListener('click', function (e) { if (e.target.closest('.x')) { select(null); return; } var z = e.target.closest('[data-zoom]'); if (z) flyTo(pointsOf(BY[z.dataset.zoom])); });
 
-    if (window.L) {
+    function buildMap() {
       map = L.map('map', { worldCopyJump: true, zoomSnap: .5 });
       L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 18, attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors' }).addTo(map);
       var terr = cssVar('--terracotta') || '#B65A36';
@@ -398,9 +414,15 @@
       var all = []; items.forEach(function (it) { all = all.concat(pointsOf(it)); });
       if (all.length) map.fitBounds(all, { padding: [40, 40], maxZoom: 6 }); else map.setView([15, 100], 3);
       $$('#areaTabs .tab').forEach(function (b) { b.addEventListener('click', function () { var pts = []; items.forEach(function (it) { if (!b.dataset.v || it.area === b.dataset.v) pts = pts.concat(pointsOf(it)); }); if (pts.length) map.flyToBounds(pts, { padding: [40, 40], maxZoom: 9, duration: reduce ? 0 : 1 }); }); });
-    } else {
-      $('#atlas').innerHTML = '<div class="map-msg">The map couldn’t load right now. Everything is listed below.</div>';
+      setKind(kind);
+      var focus = qs('focus');
+      if (focus && BY[focus]) setTimeout(function () { $('#atlas').scrollIntoView({ block: 'center' }); select(focus, true); }, 200);
     }
+    function mapFailed(err) {
+      map = null; console.error(err);
+      $('#atlas').innerHTML = '<div class="map-msg">The map couldn’t load right now. Everything is listed below.' + (err ? '<br><small>(' + esc(err.message || err) + ')</small>' : '') + '</div>';
+    }
+    withLeaflet(function () { try { buildMap(); } catch (err) { mapFailed(err); } }, mapFailed);
     function setKind(k) {
       kind = k;
       $$('#kindTabs .tab').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.v === k ? 'true' : 'false'); });
@@ -415,8 +437,7 @@
       $('#atlas').scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'center' });
       setTimeout(function () { select(it.id, true); }, reduce ? 0 : 400);
     });
-    var focus = qs('focus');
-    if (focus && BY[focus]) setTimeout(function () { $('#atlas').scrollIntoView({ block: 'center' }); select(focus, true); }, 200); else select(null);
+    select(null);
   }
 
   /* ======================= ITINERARY PAGE ======================= */
@@ -437,14 +458,15 @@
         (list(it.nearby).length ? '<div class="box"><h3>Nearby</h3><ul class="chips" style="margin:0">' + list(it.nearby).map(function (n) { return '<li>' + esc(n) + '</li>'; }).join('') + '</ul></div>' : '') +
         (it.notes ? '<div class="box"><h3>Notes and tips</h3><div class="lede">' + md(it.notes) + '</div></div>' : '') +
       '</aside></div></div>';
-    if (window.L) {
+    withLeaflet(function () { try {
       var pts = pointsOf(it), terr = cssVar('--terracotta') || '#B65A36';
       var m = L.map('miniMap', { scrollWheelZoom: false, attributionControl: true, zoomControl: true });
       L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 18, attribution: '&copy; OpenStreetMap' }).addTo(m);
       if (pts.length > 1) L.polyline(pts, { color: terr, weight: 4, dashArray: '6 8' }).addTo(m);
       pts.forEach(function (p, i) { var c = L.circleMarker(p, { radius: 6, color: terr, weight: 2.5, fillColor: '#FFFDF9', fillOpacity: 1 }).addTo(m); var name = it.type === 'roadtrip' ? list(it.stops)[i].name : it.name; c.bindTooltip(esc(name), { direction: 'top', className: 'stop-tip', offset: [0, -6] }); });
       if (pts.length > 1) m.fitBounds(pts, { padding: [24, 24] }); else m.setView(pts[0], 11);
-    } else { $('#miniMap').innerHTML = '<div class="map-msg" style="position:static;height:100%">Map unavailable right now.</div>'; }
+    } catch (err) { noMini(); } }, noMini);
+    function noMini() { $('#miniMap').innerHTML = '<div class="map-msg" style="position:static;height:100%">Map unavailable right now.</div>'; }
   }
 
   /* ======================= POST PAGE ======================= */
@@ -453,7 +475,7 @@
     var from = qs('from') === 'movement' ? 'movement' : 'mind';
     var pool = from === 'movement' ? list(d.thoughts) : list(d.library);
     var p = pool.filter(function (x) { return x.id === qs('id'); })[0];
-    var back = '/' + from + '/', backLabel = 'Back to ' + site.sections[from].label;
+    var back = PATH[from], backLabel = 'Back to ' + site.sections[from].label;
     if (!p) { $('#main').innerHTML = '<div class="wrap oops"><h1>Not found</h1><p><a class="text-link" href="' + back + '">' + esc(backLabel) + '</a></p></div>'; return; }
     document.title = p.title + ' | ' + site.name;
     var vid = ytEmbed(p.video_url);
@@ -477,6 +499,6 @@
     bindTheme();
   }).catch(function (err) {
     console.error(err);
-    $('#main').innerHTML = '<div class="wrap oops"><h1>Something went wrong</h1><p>The page content couldn’t load. Please refresh in a moment.</p></div>';
+    $('#main').innerHTML = '<div class="wrap oops"><h1>Something went wrong</h1><p>The page content couldn’t load. Please refresh in a moment.</p><p><small>Details for Claude: ' + esc(err && (err.message || err)) + '</small></p></div>';
   });
 })();

@@ -1,7 +1,13 @@
 {
-  "github": "https://github.com/",
   "name": "Shreelekha Basavaraja Sangapur",
+  "short": "Shreelekha B S",
+  "hero_title": "Hi, I’m Shreelekha.",
   "intro": "I study the brain, move through yoga, dance and sport, photograph what I love, and travel whenever I can.",
+  "ask": "What brings you here?",
+  "email": "shreelekha.iitm@gmail.com",
+  "instagram": "https://www.instagram.com/_ahkeleerhs_/",
+  "github": "https://github.com/Shreelekha-Codes",
+  "linkedin": "https://www.linkedin.com/in/shreelekha-bs",
   "sections": {
     "mind": {
       "label": "Mind",
@@ -16,10 +22,10 @@
       "cta": "Enter Movement"
     },
     "bahja": {
-      "label": "Bahja",
+      "label": "Smile",
       "picker": "Joy in pictures",
       "blurb": "Photo series and the stories behind each picture.",
-      "cta": "Enter Bahja"
+      "cta": "Enter Smile"
     },
     "travel": {
       "label": "Travel",
@@ -28,8 +34,6 @@
       "cta": "Open the map"
     }
   },
-  "instagram": "https://www.instagram.com/",
-  "hero_title": "Hi, I’m Shreelekha",
   "now": [
     {
       "heading": "Working on",
@@ -46,9 +50,5 @@
       "text": "Placeholder: where you’re heading next.",
       "link": "/travel/"
     }
-  ],
-  "ask": "What brings you here?",
-  "short": "Shreelekha B S",
-  "email": "hello@example.com",
-  "linkedin": "https://www.linkedin.com/"
+  ]
 }
