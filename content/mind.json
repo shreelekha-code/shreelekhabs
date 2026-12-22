@@ -33,6 +33,19 @@
   ],
   "library": [
     {
+      "id": "first-thought",
+      "section": "thoughts",
+      "type": "writing",
+      "title": "Placeholder: a short thought",
+      "meta": "Dec 2026",
+      "summary": "A few lines on something you have been thinking about.",
+      "image": "",
+      "tone": "desk",
+      "link": "",
+      "video_url": "",
+      "body": "Placeholder: write your thought here.\n\n## A heading\n\nHeadings like this one appear in the contents list on the left."
+    },
+    {
       "id": "project-one",
       "type": "project",
       "title": "Project title one",
@@ -42,7 +55,8 @@
       "tone": "chart",
       "link": "",
       "video_url": "",
-      "body": "Placeholder: write about this project here. You can use **bold**, lists, links and images."
+      "body": "Placeholder: write about this project here. You can use **bold**, lists, links and images.",
+      "section": "work"
     },
     {
       "id": "first-post",
@@ -54,7 +68,8 @@
       "tone": "desk",
       "link": "",
       "video_url": "",
-      "body": "Placeholder: your blog post goes here."
+      "body": "Placeholder: your blog post goes here.",
+      "section": "articles"
     },
     {
       "id": "concept-video",
@@ -66,7 +81,8 @@
       "tone": "city",
       "link": "",
       "video_url": "",
-      "body": "Placeholder: paste a YouTube link in the video field and it appears above this text."
+      "body": "Placeholder: paste a YouTube link in the video field and it appears above this text.",
+      "section": "articles"
     },
     {
       "id": "project-two",
@@ -78,7 +94,8 @@
       "tone": "mountains",
       "link": "",
       "video_url": "",
-      "body": ""
+      "body": "",
+      "section": "work"
     },
     {
       "id": "certificate-one",
@@ -90,7 +107,8 @@
       "tone": "desk",
       "link": "",
       "video_url": "",
-      "body": ""
+      "body": "",
+      "section": "work"
     },
     {
       "id": "course-one",
@@ -100,6 +118,20 @@
       "summary": "Provider and what you learnt.",
       "image": "",
       "tone": "hills",
+      "link": "",
+      "video_url": "",
+      "body": "",
+      "section": "life"
+    },
+    {
+      "id": "life-note",
+      "section": "life",
+      "type": "writing",
+      "title": "Placeholder: something from life outside the lab",
+      "meta": "Dec 2026",
+      "summary": "",
+      "image": "",
+      "tone": "sea",
       "link": "",
       "video_url": "",
       "body": ""

@@ -1,0 +1,90 @@
+{
+  "hero": {
+    "title": "Hello,|you",
+    "label": "Come in",
+    "text": "The day is almost done. Make some tea, pull up a chair and stay a while. This is where I keep the things I love: what I study, how I move, what made me smile, and the roads that brought me here."
+  },
+  "chapters": [
+    {
+      "label": "A hug",
+      "title": "Take the long|way|around",
+      "text": "A hug, from me to you. This is where I talk about the little things in life: the first chai of the morning, a song that stays all day, the slow walk home. They are small, and they are most of it.",
+      "foot": "The little things"
+    },
+    {
+      "label": "Finding your way",
+      "title": "A small|map|for you",
+      "text": "Scroll or swipe, one gentle step at a time. The menu at the top takes you to Mind, Movement, Smile or Travel from anywhere, and Back always brings you home. Further down, four doors are waiting. Walk into whichever one calls you.",
+      "foot": "How to wander"
+    },
+    {
+      "label": "Evening",
+      "title": "Your plans|can wait|a little",
+      "text": "The room looks good. The company is even better. You turn the light on, put your phone down and let the conversation wander. Someone should probably leave soon, but nobody seems in a hurry to find their coat.",
+      "foot": "The glow"
+    }
+  ],
+  "sit": {
+    "title": "Come in,|sit|with me",
+    "text": "Let’s look at your existence and mine, side by side. There is no hurry.",
+    "time": "By evening"
+  },
+  "about": {
+    "title": "A little|about|me",
+    "quote": "I’m Shreelekha. I love the little things: a slow evening, a long conversation, a photo that holds a moment still. I study the brain, I find my balance on the yoga mat, and I travel whenever life lets me. This page is a small home for all of it.",
+    "role": "Working towards a PhD",
+    "avatar": "/images/uploads/about-portrait.jpg",
+    "photo1": "/images/uploads/about-smile.jpg",
+    "photo2": "/images/uploads/about-conference.jpg",
+    "wide": "/images/uploads/about-road.jpg",
+    "label": "These days",
+    "text": [
+      "Most of my days go into working towards my PhD: reading, asking questions, and slowly learning how the brain does what it does.",
+      "The rest of me is busy making life as creative as it can be. Yoga keeps me steady, travel keeps me curious, and my camera comes along for all of it."
+    ],
+    "link": "More in Mind"
+  },
+  "rooms": {
+    "label": "Rooms",
+    "title": "Four rooms.|Pick|a door",
+    "text": "Every room holds something I love. One is for thinking, one for moving, one for joy and one for the road. Step into any of them.",
+    "link": "Say hello"
+  },
+  "evenings": {
+    "title": "Evenings|worth|keeping",
+    "label": "Story",
+    "items": [
+      {
+        "title": "Placeholder|story|one",
+        "text": "Placeholder: a small evening you want to remember.",
+        "quote": "",
+        "by": "",
+        "image": ""
+      },
+      {
+        "title": "Placeholder|story|two",
+        "text": "Placeholder: another evening, another place.",
+        "quote": "",
+        "by": "",
+        "image": ""
+      },
+      {
+        "title": "Placeholder|story|three",
+        "text": "Placeholder: one more, maybe with a friend’s words.",
+        "quote": "",
+        "by": "",
+        "image": ""
+      }
+    ],
+    "show": false
+  },
+  "final": {
+    "title": "Found|a place for yourself?",
+    "text": "Stay as long as you like. If something here felt like home, write to me.",
+    "button": "Say hello",
+    "photo": "",
+    "letter_title": "Write to me",
+    "letter_text": "Letters are always welcome, long or short.",
+    "small": "Made slowly, with love."
+  }
+}

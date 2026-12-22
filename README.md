@@ -40,6 +40,8 @@ Open `/admin`, change anything, and click **Publish**. The live site updates wit
   - For a single place, type its latitude and longitude. In Google Maps, right-click the spot: the first number is latitude, the second is longitude.
   - For a road trip, choose “Road trip” and add the stops in order, each with its own latitude and longitude.
   - Tick “Has its own itinerary page” and fill in the day-by-day plan to create a full itinerary page. Its address is `/trip/?id=` plus the short id, which is handy for Instagram.
+- **Travel cover photo:** Pages, Travel map and itineraries, Cover at the top of the page. Upload a wide photo. For the title to sit *behind* the subject, also upload a cut-out (the same photo as a PNG with the background removed). It fills the whole top of the page and fades into it.
+- **Letter story (like SYDNEY):** on any place, fill in “Letter story: panels”, one panel per letter of the name, in order. Each panel has a title, a short text and a tall photo.
 - **Photos:** export at about 2400px on the long edge, JPEG quality 80 to 85. Any spot without a photo shows a cartoon placeholder, which you can choose.
 - **Story dots on the featured photo:** set “Across” and “Down” in percent (0 is the left or top edge, 100 the right or bottom).
 

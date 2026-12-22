@@ -63,6 +63,85 @@ collections:
     label: Pages
     editor: { preview: false }
     files:
+      - name: home
+        label: Home page story
+        file: content/home.json
+        fields:
+          - label: Opening (the clock runs from 18:00 to 22:00 as you scroll down)
+            name: hero
+            widget: object
+            hint: 'Put a "|" where a new line should start. The first letter is drawn in script.'
+            fields:
+              - { label: Big title, name: title, widget: string }
+              - { label: Small label on the left, name: label, widget: string, required: false }
+              - { label: Text, name: text, widget: text }
+          - label: Three chapters (shown while the view moves over the lotus)
+            name: chapters
+            widget: list
+            summary: "{{fields.label}}"
+            fields:
+              - { label: Small label on the left, name: label, widget: string }
+              - { label: Title (use | for new lines), name: title, widget: string }
+              - { label: Text, name: text, widget: text }
+              - { label: Word at the bottom, name: foot, widget: string, required: false }
+          - label: Come in, sit with me
+            name: sit
+            widget: object
+            fields:
+              - { label: Title (use | for new lines), name: title, widget: string }
+              - { label: Text, name: text, widget: text }
+              - { label: Word beside the moon, name: time, widget: string, required: false }
+          - label: About me (cream section)
+            name: about
+            widget: object
+            fields:
+              - { label: Title (use | for new lines), name: title, widget: string }
+              - { label: Quote, name: quote, widget: text }
+              - { label: Line under your name, name: role, widget: string, required: false }
+              - { label: Small round photo of you, name: avatar, widget: image, required: false }
+              - { label: Big photo, name: photo1, widget: image, required: false }
+              - { label: Small photo, name: photo2, widget: image, required: false }
+              - { label: Wide photo at the end, name: wide, widget: image, required: false }
+              - { label: Label beside the text, name: label, widget: string, required: false }
+              - { label: Paragraphs, name: text, widget: list, field: { label: Paragraph, name: p, widget: text } }
+              - { label: Link text (goes to Mind), name: link, widget: string, required: false }
+          - label: Four rooms (a door each for Mind, Movement, Smile, Travel)
+            name: rooms
+            widget: object
+            fields:
+              - { label: Label, name: label, widget: string, required: false }
+              - { label: Title (use | for new lines), name: title, widget: string }
+              - { label: Text, name: text, widget: text }
+              - { label: Link text (opens email), name: link, widget: string, required: false }
+          - label: Evenings worth keeping
+            name: evenings
+            widget: object
+            fields:
+              - { label: Show this section, name: show, widget: boolean, default: false, required: false }
+              - { label: Title (use | for new lines), name: title, widget: string }
+              - { label: Label, name: label, widget: string, required: false }
+              - label: Stories
+                name: items
+                widget: list
+                summary: "{{fields.title}}"
+                fields:
+                  - { label: Title (use | for new lines), name: title, widget: string }
+                  - { label: Text, name: text, widget: text }
+                  - { label: Quote (optional), name: quote, widget: text, required: false }
+                  - { label: Who said it (optional), name: by, widget: string, required: false }
+                  - { label: Photo, name: image, widget: image, required: false }
+          - label: Ending and footer
+            name: final
+            widget: object
+            fields:
+              - { label: Title (use | for new lines), name: title, widget: string }
+              - { label: Text, name: text, widget: text }
+              - { label: Round button text (opens email), name: button, widget: string, required: false }
+              - { label: Background photo, name: photo, widget: image, required: false }
+              - { label: Footer note title, name: letter_title, widget: string, required: false }
+              - { label: Footer note text, name: letter_text, widget: text, required: false }
+              - { label: Small line in the footer, name: small, widget: string, required: false }
+
       - name: mind
         label: Academic page (Mind)
         file: content/mind.json
@@ -87,18 +166,23 @@ collections:
               - { label: Year, name: year, widget: string }
               - { label: Title, name: title, widget: string }
               - { label: Details, name: details, widget: markdown, required: false }
-          - label: Library (projects, writing, videos, courses, certificates)
+          - label: Posts (Thoughts, Work, Articles, Life)
             name: library
             widget: list
-            summary: "{{fields.type}}: {{fields.title}}"
+            summary: "{{fields.section}}: {{fields.title}}"
             fields:
               - { label: Short id (letters and dashes, no spaces), name: id, widget: string, hint: "Used in the page address, for example my-first-post" }
+              - label: Section
+                name: section
+                widget: select
+                default: thoughts
+                options: [{ label: Thoughts, value: thoughts }, { label: Work, value: work }, { label: Articles, value: articles }, { label: Life, value: life }]
               - label: Type
                 name: type
                 widget: select
                 options: [{ label: Project, value: project }, { label: Writing, value: writing }, { label: Video, value: video }, { label: Course, value: course }, { label: Certificate, value: certificate }]
               - { label: Title, name: title, widget: string }
-              - { label: Small detail (year, length), name: meta, widget: string, required: false }
+              - { label: Date or small detail (for example Dec 2026, or 6 min), name: meta, widget: string, required: false }
               - { label: Summary, name: summary, widget: text, required: false }
               - { label: Cover image, name: image, widget: image, required: false }
               - &tone
@@ -125,16 +209,20 @@ collections:
         file: content/movement.json
         fields:
           - { label: Intro, name: intro, widget: text }
-          - label: Practice tabs
+          - { label: Small line above the big title, name: eyebrow, widget: string, required: false, default: "Yoga · Dance" }
+          - { label: Italic line under the big title, name: subtitle, widget: string, required: false, default: "Yoga & Dance" }
+          - { label: Italic line under "What I practise", name: practice_line, widget: string, required: false }
+          - { label: Statement on the maroon band, name: statement, widget: string, required: false }
+          - label: What I practise (big cards)
             name: strands
             widget: list
             summary: "{{fields.label}}"
             fields:
-              - { label: Tab name, name: label, widget: string }
-              - { label: Text, name: text, widget: markdown }
+              - { label: Name (two words show on two lines), name: label, widget: string }
+              - { label: Text (shown when the card floods with colour), name: text, widget: text }
               - { label: Tags, name: chips, widget: list, field: { label: Tag, name: chip, widget: string } }
               - { label: Photos (first three are shown), name: photos, widget: list, field: { label: Photo, name: photo, widget: image } }
-              - *tone
+              - { label: Card colour (optional), name: color, widget: color, required: false }
           - label: Certifications
             name: certifications
             widget: list
@@ -151,15 +239,18 @@ collections:
               - { label: Title, name: title, widget: string }
               - { label: Place, name: place, widget: string, required: false }
               - { label: Date, name: date, widget: string, required: false }
-          - label: People I’ve learnt from
+          - label: My teachers (tarot cards)
             name: people
             widget: list
             summary: "{{fields.name}}"
             fields:
               - { label: Name, name: name, widget: string }
-              - { label: What they taught (shown under the name), name: role, widget: string }
-              - { label: What I learnt (back of the card), name: lesson, widget: text }
-              - { label: Photo, name: image, widget: image, required: false }
+              - { label: "Role (for example Ashram Director)", name: role, widget: string }
+              - { label: Where they teach, name: place, widget: string, required: false }
+              - { label: "Styles (for example Hatha · Ashtanga)", name: styles, widget: string, required: false }
+              - { label: What I learnt (shown when the card floods with colour), name: lesson, widget: text }
+              - { label: Photo, name: image, widget: image, required: false, hint: "A cut-out (PNG with the background removed) looks best. Without a photo, a Warli figure is shown." }
+              - { label: Card colour (optional), name: color, widget: color, required: false }
           - label: Thoughts
             name: thoughts
             widget: list
@@ -184,6 +275,7 @@ collections:
         fields:
           - { label: Word in Arabic script, name: arabic, widget: string, required: false }
           - { label: Intro, name: intro, widget: text }
+          - { label: Background music (mp3; leave empty for the built-in flute), name: music, widget: file, required: false }
           - label: Featured photo with stories
             name: story
             widget: object
@@ -223,6 +315,17 @@ collections:
         label: Travel map and itineraries
         file: content/travel.json
         fields:
+          - { label: Photo behind the states list (leave empty to use the cover photo), name: states_photo, widget: image, required: false }
+          - label: Cover at the top of the page
+            name: cover
+            widget: object
+            required: false
+            collapsed: true
+            fields:
+              - { label: Big title on the photo (leave empty to use the section name), name: title, widget: string, required: false }
+              - { label: Headline at the bottom of the cover, name: headline, widget: string, required: false }
+              - { label: Cover photo, name: photo, widget: image, required: false, hint: "Fills the whole top of the page. Wide and high quality works best (about 2400px)." }
+              - { label: "Cut-out of the subject (optional, PNG with the background removed)", name: cutout, widget: image, required: false, hint: "The same photo with only the person or foreground kept. The big title then sits behind them. On iPhone: long-press the subject in Photos, Copy, paste into a blank image and save as PNG." }
           - { label: Intro, name: intro, widget: text }
           - label: Places, road trips and itineraries
             name: items
@@ -238,6 +341,7 @@ collections:
                 options: [{ label: "Itinerary (a single place with a plan)", value: itinerary }, { label: "Road trip (several stops)", value: roadtrip }, { label: "Place to visit", value: place }]
               - { label: Region button (for example South India), name: area, widget: string, required: false }
               - { label: Where (for example Kerala, India), name: where, widget: string, required: false }
+              - { label: State or region for the list beside the map (leave empty to use the first part of Where), name: state, widget: string, required: false }
               - { label: Latitude (not needed for road trips), name: lat, widget: number, value_type: float, required: false, default: 0, hint: "In Google Maps, right-click the place: the first number is latitude, the second is longitude." }
               - { label: Longitude (not needed for road trips), name: lng, widget: number, value_type: float, required: false, default: 0 }
               - label: Road trip stops (in order)
@@ -275,3 +379,15 @@ collections:
               - { label: "Itinerary page: nearby places", name: nearby, widget: list, required: false, field: { label: Place, name: place, widget: string } }
               - { label: "Itinerary page: photos", name: photos, widget: list, required: false, field: { label: Photo, name: photo, widget: image } }
               - { label: "Itinerary page: notes and tips", name: notes, widget: markdown, required: false }
+              - { label: "Letter story: word to spell (leave empty to use the name)", name: spell, widget: string, required: false, hint: "One panel per letter. SYDNEY makes six panels." }
+              - { label: "Letter story: one line above it", name: story_intro, widget: string, required: false }
+              - label: "Letter story: panels (one per letter, in order)"
+                name: story
+                widget: list
+                required: false
+                summary: "{{fields.title}}"
+                hint: "Add as many panels as there are letters. Extra panels are ignored; missing ones show 'More soon'."
+                fields:
+                  - { label: Title, name: title, widget: string }
+                  - { label: Text, name: text, widget: text, required: false }
+                  - { label: Photo (tall works best), name: image, widget: image, required: false, hint: "Without a photo the panel is a plain colour block." }
